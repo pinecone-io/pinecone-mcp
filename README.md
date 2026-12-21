@@ -140,7 +140,7 @@ Document indexes with string fields (full-text search and integrated embedding) 
 
 ### Tools not working as expected
 
-- The MCP server works with document indexes (created with `create-document-index`) and legacy integrated indexes (created with `create-index-for-model`). It can't upsert or search vectors you create with your own embedding model, so for those indexes use the Pinecone SDK or CLI instead
+- The MCP server works with document indexes and legacy integrated indexes (created with `create-index-for-model`). It can't upsert or search vectors you create with your own embedding model. For that, use a Pinecone SDK, or the Pinecone CLI for legacy vector indexes
 - Check the MCP server logs for error messages. In Cursor, view logs in **Cursor Settings > MCP**
 
 ### Connection issues
