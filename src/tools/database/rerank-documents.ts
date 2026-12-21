@@ -10,10 +10,10 @@ type RerankOptionsType = {
 };
 
 const INSTRUCTIONS = `Rerank a set of provided documents by relevance to a
-query. Use this for documents that did not come from a Pinecone search (e.g.
-externally sourced text). To rerank the results of a single-index search,
-prefer the "rerank" parameter of search-records instead of calling this tool
-separately.`;
+query. Use this for externally sourced text and for the results of
+search-document-index. To rerank the results of a search-records search on a
+legacy integrated index, prefer its "rerank" parameter instead of calling this
+tool separately.`;
 
 export const RerankDocumentsOptions = z
   .object({
