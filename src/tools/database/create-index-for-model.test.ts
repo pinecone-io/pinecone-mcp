@@ -72,6 +72,7 @@ describe('create-index-for-model tool', () => {
         embedding_model: 'multilingual-e5-large',
       },
       waitUntilReady: true,
+      timeout: 300_000,
     });
     expect(result).toEqual({
       content: [

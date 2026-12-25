@@ -62,6 +62,7 @@ describe('create-document-index tool', () => {
       deployment: {deploymentType: 'managed', cloud: 'aws', region: 'us-east-1'},
       tags: {source: 'mcp'},
       waitUntilReady: true,
+      timeout: 300_000,
     });
     expect(result).toEqual({
       content: [{type: 'text', text: JSON.stringify(mockIndexInfo, null, 2)}],

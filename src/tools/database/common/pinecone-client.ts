@@ -1,5 +1,5 @@
 import {Pinecone} from '@pinecone-database/pinecone';
-import {PINECONE_API_KEY} from '../../../constants.js';
+import {PINECONE_API_KEY, REQUEST_TIMEOUT_MS} from '../../../constants.js';
 import {PINECONE_MCP_VERSION} from '../../../version.js';
 
 export type Caller = {
@@ -8,6 +8,18 @@ export type Caller = {
 };
 
 const clientCache = new Map<string, Pinecone>();
+
+/**
+ * fetch with a deadline. The SDK passes no signal of its own, so without this
+ * a stalled or slowly dripping response would leave the tool call hanging.
+ * The SDK's retry layer wraps this function, so each attempt gets its own
+ * deadline.
+ */
+export const timeoutFetch: typeof fetch = (input, init) => {
+  const timeoutSignal = AbortSignal.timeout(REQUEST_TIMEOUT_MS);
+  const signal = init?.signal ? AbortSignal.any([init.signal, timeoutSignal]) : timeoutSignal;
+  return fetch(input, {...init, signal});
+};
 
 function getCacheKey(caller?: Caller): string {
   // Only create unique cache keys when model is present, since caller config requires model
@@ -33,10 +45,12 @@ export function getPineconeClient(caller?: Caller): Pinecone {
   const config: {
     apiKey: string;
     sourceTag: string;
+    fetchApi: typeof fetch;
     caller?: {model: string; provider?: string};
   } = {
     apiKey: PINECONE_API_KEY,
     sourceTag: `pinecone-mcp@${PINECONE_MCP_VERSION}`,
+    fetchApi: timeoutFetch,
   };
 
   if (caller?.model) {
