@@ -26,6 +26,7 @@ vi.mock('../../../constants.js', () => ({
   get PINECONE_API_KEY() {
     return process.env.PINECONE_API_KEY;
   },
+  REQUEST_TIMEOUT_MS: 50,
 }));
 
 // Mock version
@@ -64,6 +65,7 @@ describe('pinecone-client', () => {
       expect(client._config).toEqual({
         apiKey: 'test-api-key',
         sourceTag: 'pinecone-mcp@0.0.0-test',
+        fetchApi: expect.any(Function),
       });
     });
 
@@ -109,6 +111,7 @@ describe('pinecone-client', () => {
       expect(client._config).toEqual({
         apiKey: 'test-api-key',
         sourceTag: 'pinecone-mcp@0.0.0-test',
+        fetchApi: expect.any(Function),
         caller: {provider: 'openai', model: 'gpt-4'},
       });
     });
@@ -122,8 +125,55 @@ describe('pinecone-client', () => {
       expect(client._config).toEqual({
         apiKey: 'test-api-key',
         sourceTag: 'pinecone-mcp@0.0.0-test',
+        fetchApi: expect.any(Function),
         caller: {model: 'gpt-4'},
       });
+    });
+  });
+
+  describe('timeoutFetch', () => {
+    afterEach(() => {
+      vi.unstubAllGlobals();
+    });
+
+    it('passes the response through when the API answers in time', async () => {
+      const response = new Response('{}');
+      const fetchMock = vi.fn().mockResolvedValue(response);
+      vi.stubGlobal('fetch', fetchMock);
+      const {timeoutFetch} = await import('./pinecone-client.js');
+
+      await expect(timeoutFetch('https://api.pinecone.io/indexes')).resolves.toBe(response);
+      const init = fetchMock.mock.calls[0][1] as RequestInit;
+      expect(init.signal).toBeInstanceOf(AbortSignal);
+    });
+
+    it('aborts a request that gets no answer within the deadline', async () => {
+      vi.stubGlobal(
+        'fetch',
+        vi.fn(
+          (_input: unknown, init?: RequestInit) =>
+            new Promise<Response>((_resolve, reject) => {
+              init?.signal?.addEventListener('abort', () => {
+                reject(new Error('aborted', {cause: init.signal?.reason}));
+              });
+            }),
+        ),
+      );
+      const {timeoutFetch} = await import('./pinecone-client.js');
+
+      await expect(timeoutFetch('https://api.pinecone.io/indexes')).rejects.toThrow('aborted');
+    });
+
+    it('still honours a signal passed by the caller', async () => {
+      const fetchMock = vi.fn().mockResolvedValue(new Response('{}'));
+      vi.stubGlobal('fetch', fetchMock);
+      const {timeoutFetch} = await import('./pinecone-client.js');
+      const controller = new AbortController();
+
+      await timeoutFetch('https://api.pinecone.io/indexes', {signal: controller.signal});
+      const init = fetchMock.mock.calls[0][1] as RequestInit;
+      controller.abort();
+      expect(init.signal?.aborted).toBe(true);
     });
   });
 

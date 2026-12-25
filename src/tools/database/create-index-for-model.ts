@@ -1,5 +1,6 @@
 import {McpServer} from '@modelcontextprotocol/sdk/server/mcp.js';
 import {z} from 'zod';
+import {INDEX_READY_TIMEOUT_MS} from '../../constants.js';
 import {registerDatabaseTool} from './common/register-tool.js';
 
 const INSTRUCTIONS = `Create a Pinecone index with integrated inference, which
@@ -107,6 +108,7 @@ export function addCreateIndexForModelTool(server: McpServer) {
           embedding_model: embed.model,
         },
         waitUntilReady: true,
+        timeout: INDEX_READY_TIMEOUT_MS,
       });
 
       return {

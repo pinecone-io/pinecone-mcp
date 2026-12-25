@@ -1,6 +1,7 @@
 import {McpServer} from '@modelcontextprotocol/sdk/server/mcp.js';
 import {CreateIndexSchemaField} from '@pinecone-database/pinecone';
 import {z} from 'zod';
+import {INDEX_READY_TIMEOUT_MS} from '../../constants.js';
 import {registerDatabaseTool} from './common/register-tool.js';
 
 const INSTRUCTIONS = `Create a Pinecone document index: an index defined by a
@@ -134,6 +135,7 @@ export function addCreateDocumentIndexTool(server: McpServer) {
         deployment: {deploymentType: 'managed', cloud, region},
         tags: {source: 'mcp'},
         waitUntilReady: true,
+        timeout: INDEX_READY_TIMEOUT_MS,
       });
 
       return {
