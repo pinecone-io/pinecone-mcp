@@ -29,7 +29,7 @@ export function addDescribeIndexTool(server: McpServer) {
         content: [
           {
             type: 'text' as const,
-            text: JSON.stringify(indexInfo, null, 2),
+            text: JSON.stringify(indexInfo),
           },
         ],
       };

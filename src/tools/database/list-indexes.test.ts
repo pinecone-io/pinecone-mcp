@@ -51,7 +51,7 @@ describe('list-indexes tool', () => {
       content: [
         {
           type: 'text',
-          text: JSON.stringify(mockIndexes, null, 2),
+          text: JSON.stringify(mockIndexes),
         },
       ],
     });
@@ -81,7 +81,7 @@ describe('list-indexes tool', () => {
       content: [
         {
           type: 'text',
-          text: JSON.stringify({indexes: []}, null, 2),
+          text: JSON.stringify({indexes: []}),
         },
       ],
     });

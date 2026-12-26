@@ -64,7 +64,7 @@ describe('create-document-index tool', () => {
       waitUntilReady: true,
     });
     expect(result).toEqual({
-      content: [{type: 'text', text: JSON.stringify(mockIndexInfo, null, 2)}],
+      content: [{type: 'text', text: JSON.stringify(mockIndexInfo)}],
     });
   });
 

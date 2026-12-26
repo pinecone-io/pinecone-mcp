@@ -64,7 +64,7 @@ export function addSearchRecordsTool(server: McpServer) {
         content: [
           {
             type: 'text' as const,
-            text: JSON.stringify(results, null, 2),
+            text: JSON.stringify(results),
           },
         ],
       };

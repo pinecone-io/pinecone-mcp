@@ -55,7 +55,7 @@ describe('search-document-index tool', () => {
       includeFields: ['chunk_text'],
     });
     expect(result).toEqual({
-      content: [{type: 'text', text: JSON.stringify(matches, null, 2)}],
+      content: [{type: 'text', text: JSON.stringify(matches)}],
     });
   });
 

@@ -79,7 +79,7 @@ describe('cascading-search tool', () => {
       content: [
         {
           type: 'text',
-          text: JSON.stringify(mockRerankResults, null, 2),
+          text: JSON.stringify(mockRerankResults),
         },
       ],
     });
@@ -203,7 +203,7 @@ describe('cascading-search tool', () => {
     expect(result.isError).toBeUndefined();
     expect(result.content[0].text).toContain('Warning: results are partial');
     expect(result.content[0].text).toContain('Search failed for index "index-2"');
-    expect(result.content[0].text).toContain(JSON.stringify(mockRerankResults, null, 2));
+    expect(result.content[0].text).toContain(JSON.stringify(mockRerankResults));
   });
 
   it('includes earlier index failures in the error when reranking fails', async () => {

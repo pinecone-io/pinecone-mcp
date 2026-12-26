@@ -29,7 +29,7 @@ export function addDescribeIndexStatsTool(server: McpServer) {
         content: [
           {
             type: 'text' as const,
-            text: JSON.stringify({...indexStats, indexFullness: undefined}, null, 2),
+            text: JSON.stringify({...indexStats, indexFullness: undefined}),
           },
         ],
       };

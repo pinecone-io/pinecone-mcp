@@ -116,7 +116,7 @@ export function addCascadingSearchTool(server: McpServer) {
           content: [
             {
               type: 'text' as const,
-              text: warning + JSON.stringify(rerankedResults, null, 2),
+              text: warning + JSON.stringify(rerankedResults),
             },
           ],
         };
