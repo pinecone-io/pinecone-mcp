@@ -97,7 +97,7 @@ export function addSearchDocumentIndexTool(server: McpServer) {
         content: [
           {
             type: 'text' as const,
-            text: JSON.stringify(results.matches, null, 2),
+            text: JSON.stringify(results.matches),
           },
         ],
       };

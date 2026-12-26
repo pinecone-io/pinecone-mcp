@@ -21,7 +21,7 @@ export function addListIndexesTool(server: McpServer) {
         content: [
           {
             type: 'text' as const,
-            text: JSON.stringify(indexes, null, 2),
+            text: JSON.stringify(indexes),
           },
         ],
       };

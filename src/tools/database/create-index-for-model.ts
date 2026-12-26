@@ -90,7 +90,7 @@ export function addCreateIndexForModelTool(server: McpServer) {
             {
               type: 'text' as const,
               text: `Index not created. An index named "${name}" already exists:
-                    ${JSON.stringify(existingIndex, null, 2)}`,
+                    ${JSON.stringify(existingIndex)}`,
             },
           ],
         };
@@ -113,7 +113,7 @@ export function addCreateIndexForModelTool(server: McpServer) {
         content: [
           {
             type: 'text' as const,
-            text: JSON.stringify(indexInfo, null, 2),
+            text: JSON.stringify(indexInfo),
           },
         ],
       };

@@ -111,7 +111,7 @@ describe('rerank-documents tool', () => {
       topN: 2,
     });
     expect(result).toEqual({
-      content: [{type: 'text', text: JSON.stringify(mockResults, null, 2)}],
+      content: [{type: 'text', text: JSON.stringify(mockResults)}],
     });
   });
 

@@ -58,7 +58,7 @@ describe('search-records tool', () => {
       content: [
         {
           type: 'text',
-          text: JSON.stringify(mockResults, null, 2),
+          text: JSON.stringify(mockResults),
         },
       ],
     });

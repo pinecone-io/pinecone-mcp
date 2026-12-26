@@ -77,7 +77,7 @@ describe('create-index-for-model tool', () => {
       content: [
         {
           type: 'text',
-          text: JSON.stringify(mockIndexInfo, null, 2),
+          text: JSON.stringify(mockIndexInfo),
         },
       ],
     });

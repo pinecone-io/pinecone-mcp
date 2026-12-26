@@ -53,7 +53,7 @@ describe('describe-index-stats tool', () => {
       content: [
         {
           type: 'text',
-          text: JSON.stringify({...mockStats, indexFullness: undefined}, null, 2),
+          text: JSON.stringify({...mockStats, indexFullness: undefined}),
         },
       ],
     });
